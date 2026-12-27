@@ -1,0 +1,25 @@
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Pytest cache
+.pytest_cache/
+
+# Generated HTML reports
+reports/*.html
+
+# Generated screenshots
+screenshots/
+
+# Environment variables and secrets
+.env
+
+# OS generated files
+.DS_Store
+Thumbs.db
