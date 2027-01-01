@@ -1,38 +1,27 @@
+from pages.login_page import LoginPage
 
-
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 
 def test_valid_login(driver):
-
-
     driver.get("https://www.saucedemo.com/")
 
-    username_field = driver.find_element(By.ID, "user-name")
-    username_field.send_keys("standard_user")
+    login_page = LoginPage(driver)
 
-    password_field = driver.find_element(By.ID, "password")
-    password_field.send_keys("secret_sauce")
+    login_page.enter_username("standard_user")
+    login_page.enter_password("secret_sauce")
+    login_page.click_login()
 
-    login_button = driver.find_element(By.ID, "login-button")
-    login_button.click()
+    assert "/inventory.html" in driver.current_url
 
-    products_title = WebDriverWait(driver, 10).until(
-        EC.visibility_of_element_located((By.CLASS_NAME, "title"))
-        )
-
-    assert products_title.text == "Products"
 
 def test_invalid_login(driver):
-
-    
     driver.get("https://www.saucedemo.com/")
 
-    driver.find_element(By.ID, "user-name").send_keys("standard_user")
-    driver.find_element(By.ID, "password").send_keys("wrong_password")
-    driver.find_element(By.ID, "login-button").click()
+    login_page = LoginPage(driver)
 
-    error_message = driver.find_element(By.CLASS_NAME, "error-message-container")
+    login_page.enter_username("standard_user")
+    login_page.enter_password("wrong_password")
+    login_page.click_login()
 
-    assert "Username and password do not match" in error_message.text
+    error_message = login_page.get_error_message()
+
+    assert "Username and password do not match" in error_message
